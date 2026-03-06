@@ -1,0 +1,27 @@
+FROM python:3.9-slim-buster
+
+# Install necessary runtime libraries
+RUN apt-get update && apt-get install -y --no-install-recommends\
+    netcat-openbsd\
+    && rm -rf /var/lib/apt/lists/*
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the source code to the container
+COPY ./client_scripts ./client_scripts
+
+# Copy the requirements file and install dependencies
+RUN pip install --no-cache-dir -r ./client_scripts/requirements.txt
+
+# Set environment variables
+ENV DIST_IP=172.19.0.50
+ENV DIRECTORY=.
+ENV LISTEN_IP=0.0.0.0
+ENV LISTEN_PORT=8080
+ENV EXPERIMENT_ID=1
+ENV DATASET_MODE=0
+
+# Set the entry point to run the Python script
+# ENTRYPOINT ["bash", "traceload_server.sh"]
+CMD ["sh", "-c", "bash ./client_scripts/traceload_server.sh $DIST_IP $DIRECTORY $EXPERIMENT_ID $LISTEN_IP $LISTEN_PORT $DATASET_MODE"]

@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "sdmbnlocal.h": "c",
+        "prads.h": "c",
+        "json.h": "c"
+    }
+}

@@ -1,0 +1,71 @@
+# Stage 1: Build
+FROM stateproc/base:latest AS build
+
+# Install necessary runtime libraries
+RUN apt-get update && apt-get install -y --no-install-recommends\
+    cmake \
+    libuv1-dev\
+    nlohmann-json3-dev\
+    && rm -rf /var/lib/apt/lists/*
+
+# Set the LD_LIBRARY_PATH environment variable
+ENV LD_LIBRARY_PATH=/usr/local/lib:
+# Set the working directory
+WORKDIR /app
+
+# Copy the source code to the container
+COPY ./client ./client
+
+#build the controlling app
+WORKDIR /app/client
+
+
+WORKDIR /app/client
+RUN rm -rf build
+RUN mkdir build
+RUN cd build
+WORKDIR /app/client/build
+RUN cmake .. && make
+
+# Stage 2: Runtime
+FROM debian:latest
+RUN apt-get update && apt-get install -y --no-install-recommends\
+    libjson-c-dev \
+    libpcap-dev\
+    && rm -rf /var/lib/apt/lists/*
+RUN
+# this line will fix a bug since our library need the json-c folder to be names json
+# RUN ln -s /usr/include/json-c/ /usr/include/json
+
+# Set the LD_LIBRARY_PATH environment variable
+ENV LD_LIBRARY_PATH=/usr/local/lib:
+
+# Set environment variables
+ENV SERVER_PORT=8889
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the compiled binaries from the build stage
+#state_proc Shared_library
+COPY --from=build /shared_lib/libsdmbn.so /usr/local/lib/libsdmbn.so
+COPY --from=build /shared_lib/SDMBN.h /usr/local/include/SDMBN.h
+COPY --from=build /shared_lib/sdmbn.conf /usr/local/etc/sdmbn.conf
+
+COPY --from=build /app/client/build/car_client /app/car_client
+COPY --from=build /app/client/src/data.txt ./data.txt
+COPY --from=build /app/client/client_entrypoint.sh /app/entrypoint.sh
+
+# Set environment variables
+ENV SERVER_PORT=8889
+ENV SERVER_IP=127.0.0.1
+ENV EXPERIMENT_ID=1
+ENV MESSAGE_PER_SECOND=5
+ENV DATA_FILE=data.txt
+
+EXPOSE 8889
+# # Set the entry point for the container
+# # ENTRYPOINT [ "bin/bash" ]
+# CMD ["sh", "-c", "/app/car_client $SERVER_PORT $EXPERIMENT_ID"]
+RUN chmod +x /app/entrypoint.sh
+ENTRYPOINT ["/app/entrypoint.sh"]

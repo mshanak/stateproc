@@ -1,0 +1,42 @@
+client/build/*
+controlling-app/build/*
+results/
+*.log
+
+# Build directories
+*/build/
+*/bin/
+*/obj/
+# Compiled object files
+*.o
+*.obj
+# Executables
+*.exe
+*.out
+*.app
+# Libraries
+*.lib
+*.a
+*.so
+*.dylib
+# Debug files
+*.pdb
+*.dwo
+# IDE-specific files
+vscode/
+*.sln
+*.user
+
+# CMake generated files
+CMakeLists.txt.user
+CMakeCache.txt
+*/CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+CMakeUserPresets.json

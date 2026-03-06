@@ -1,0 +1,98 @@
+14:47:47.214 [main] INFO  n.f.c.module.FloodlightModuleLoader - Loading modules from file SDSM_testTimedMoveAll.prop
+14:47:47.218 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting module loader
+14:47:47.223 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.core.FloodlightProvider
+14:47:47.228 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.storage.memory.MemoryStorageSource
+14:47:47.233 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.devicemanager.internal.DeviceManagerImpl
+14:47:47.238 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.linkdiscovery.internal.LinkDiscoveryManager
+14:47:47.240 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.topology.TopologyManager
+14:47:47.247 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.forwarding.Forwarding
+14:47:47.249 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.flowcache.FlowReconcileManager
+14:47:47.252 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.core.OFMessageFilterManager
+14:47:47.255 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.staticflowentry.StaticFlowEntryPusher
+14:47:47.256 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.perfmon.PktInProcessingTime
+14:47:47.256 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.perfmon.NullPktInProcessingTime
+14:47:47.257 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.restserver.RestApiServer
+14:47:47.258 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.learningswitch.LearningSwitch
+14:47:47.259 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.hub.Hub
+14:47:47.259 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.jython.JythonDebugInterface
+14:47:47.260 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.counter.CounterStore
+14:47:47.261 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.counter.NullCounterStore
+14:47:47.261 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.threadpool.ThreadPool
+14:47:47.262 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.ui.web.StaticWebRoutable
+14:47:47.264 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.virtualnetwork.VirtualNetworkFilter
+14:47:47.265 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.devicemanager.internal.DefaultEntityClassifier
+14:47:47.265 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Could not find module
+14:47:47.265 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Could not find module
+14:47:47.265 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Could not find module
+14:47:47.268 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module net.floodlightcontroller.firewall.Firewall
+14:47:47.270 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module edu.wisc.cs.wisdom.sdmbn.core.SdmbnManager
+14:47:47.271 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Found module edu.wisc.cs.wisdom.sdmbn.apps.testing.TestTimedMoveAll
+14:47:47.272 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.storage.memory.MemoryStorageSource@4361bd48  as provider for net.floodlightcontroller.storage.IStorageSourceService
+14:47:47.275 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.core.internal.Controller@66d33a  as provider for net.floodlightcontroller.core.IFloodlightProviderService
+14:47:47.275 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.threadpool.ThreadPool@50675690  as provider for net.floodlightcontroller.threadpool.IThreadPoolService
+14:47:47.275 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.staticflowentry.StaticFlowEntryPusher@768debd  as provider for net.floodlightcontroller.staticflowentry.IStaticFlowEntryPusherService
+14:47:47.275 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting edu.wisc.cs.wisdom.sdmbn.core.SdmbnManager@721e0f4f  as provider for edu.wisc.cs.wisdom.sdmbn.ISdmbnService
+14:47:47.275 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.counter.CounterStore@6f79caec  as provider for net.floodlightcontroller.counter.ICounterStoreService
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.perfmon.PktInProcessingTime@66133adc  as provider for net.floodlightcontroller.perfmon.IPktInProcessingTimeService
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.restserver.RestApiServer@5a42bbf4  as provider for net.floodlightcontroller.restserver.IRestApiService
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.devicemanager.internal.DeviceManagerImpl@5fdef03a  as provider for net.floodlightcontroller.devicemanager.IDeviceService
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.topology.TopologyManager@2437c6dc  as provider for net.floodlightcontroller.topology.ITopologyService
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.topology.TopologyManager@2437c6dc  as provider for net.floodlightcontroller.routing.IRoutingService
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.flowcache.FlowReconcileManager@5cbc508c  as provider for net.floodlightcontroller.flowcache.IFlowReconcileService
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.devicemanager.internal.DefaultEntityClassifier@25618e91  as provider for net.floodlightcontroller.devicemanager.IEntityClassifierService
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Setting net.floodlightcontroller.linkdiscovery.internal.LinkDiscoveryManager@11028347  as provider for net.floodlightcontroller.linkdiscovery.ILinkDiscoveryService
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.storage.memory.MemoryStorageSource
+14:47:47.276 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.core.FloodlightProvider
+14:47:47.278 [main] DEBUG n.f.core.internal.Controller - OpenFlow port set to 6633
+14:47:47.278 [main] DEBUG n.f.core.internal.Controller - Number of worker threads set to 0
+14:47:47.278 [main] DEBUG n.f.core.internal.Controller - ControllerId set to localhost
+14:47:47.278 [main] INFO  n.f.core.internal.Controller - Controller role set to null
+14:47:47.282 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.threadpool.ThreadPool
+14:47:47.283 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.staticflowentry.StaticFlowEntryPusher
+14:47:47.283 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing edu.wisc.cs.wisdom.sdmbn.core.SdmbnManager
+14:47:47.283 [main] INFO  sdmbn.SdmbnManager - Initializing SDMBN
+14:47:47.327 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing edu.wisc.cs.wisdom.sdmbn.apps.testing.TestTimedMoveAll
+14:47:47.330 [main] DEBUG TestTimed - TraceReplaySwitchPort = 1
+14:47:47.330 [main] DEBUG TestTimed - TraceReplayHost = 192.168.0.1
+14:47:47.330 [main] DEBUG TestTimed - TraceReplayFile = youtube.pcap
+14:47:47.330 [main] DEBUG TestTimed - TraceReplayRate = 2500
+14:47:47.331 [main] DEBUG TestTimed - TraceReplayNumPkts = -1
+14:47:47.331 [main] DEBUG TestTimed - OperationDelay = 70
+14:47:47.331 [main] DEBUG TestTimed - StopDelay = 80
+14:47:47.331 [main] DEBUG TestTimed - Scope = PERFLOW
+14:47:47.332 [main] DEBUG TestTimed - Guarantee = NO_GUARANTEE
+14:47:47.333 [main] DEBUG TestTimed - Optimization = NO_OPTIMIZATION
+14:47:47.336 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.counter.CounterStore
+14:47:47.336 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.forwarding.Forwarding
+14:47:47.346 [main] DEBUG n.f.forwarding.Forwarding - FlowMod idle timeout set to 0 seconds
+14:47:47.347 [main] DEBUG n.f.forwarding.Forwarding - FlowMod hard timeout set to 0 seconds
+14:47:47.347 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.perfmon.PktInProcessingTime
+14:47:47.347 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.restserver.RestApiServer
+14:47:47.347 [main] DEBUG n.f.restserver.RestApiServer - REST port set to 8080
+14:47:47.347 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.devicemanager.internal.DeviceManagerImpl
+14:47:47.347 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.topology.TopologyManager
+14:47:47.349 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.flowcache.FlowReconcileManager
+14:47:47.350 [main] DEBUG n.f.flowcache.FlowReconcileManager - FlowReconcile is true
+14:47:47.350 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.devicemanager.internal.DefaultEntityClassifier
+14:47:47.350 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Initializing net.floodlightcontroller.linkdiscovery.internal.LinkDiscoveryManager
+14:47:47.353 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.storage.memory.MemoryStorageSource
+14:47:47.354 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.core.FloodlightProvider
+14:47:47.360 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.threadpool.ThreadPool
+14:47:47.361 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.staticflowentry.StaticFlowEntryPusher
+14:47:47.362 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting edu.wisc.cs.wisdom.sdmbn.core.SdmbnManager
+14:47:47.377 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting edu.wisc.cs.wisdom.sdmbn.apps.testing.TestTimedMoveAll
+14:47:47.377 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.counter.CounterStore
+14:47:47.377 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.forwarding.Forwarding
+14:47:47.377 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.perfmon.PktInProcessingTime
+14:47:47.378 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.restserver.RestApiServer
+14:47:47.378 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.devicemanager.internal.DeviceManagerImpl
+14:47:47.380 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.topology.TopologyManager
+14:47:47.381 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.flowcache.FlowReconcileManager
+14:47:47.382 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.devicemanager.internal.DefaultEntityClassifier
+14:47:47.382 [main] DEBUG n.f.c.module.FloodlightModuleLoader - Starting net.floodlightcontroller.linkdiscovery.internal.LinkDiscoveryManager
+14:47:47.386 [main] DEBUG n.f.restserver.RestApiServer - REST API routables: StorageWebRoutable (/wm/storage), CoreWebRoutable (/wm/core), StaticFlowEntryWebRoutable (/wm/staticflowentrypusher), PerfWebRoutable (/wm/performance), DeviceRoutable (/wm/device), TopologyWebRoutable (/wm/topology), LinkDiscoveryWebRoutable (/wm/linkdiscovery), 
+14:47:47.454 [main] INFO  o.r.Component.InternalRouter.Server - Starting the Simple [HTTP/1.1] server on port 8080
+14:47:47.469 [main] DEBUG n.f.core.internal.Controller - OFListeners for FLOW_REMOVED: staticflowentry,
+14:47:47.469 [main] DEBUG n.f.core.internal.Controller - OFListeners for PORT_STATUS: linkdiscovery,
+14:47:47.469 [main] DEBUG n.f.core.internal.Controller - OFListeners for PACKET_IN: edu.wisc.cs.wisdom.sdmbn.core.MiddleboxDiscovery,edu.wisc.cs.wisdom.sdmbn.core.MiddleboxInput,linkdiscovery,topology,devicemanager,forwarding,
+14:47:47.478 [main] INFO  n.f.core.internal.Controller - Listening for switch connections on 0.0.0.0/0.0.0.0:6633

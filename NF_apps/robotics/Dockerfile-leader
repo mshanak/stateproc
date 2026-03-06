@@ -1,0 +1,68 @@
+# Stage 1: Build
+FROM stateproc/base:latest AS build
+
+# Install necessary runtime libraries
+RUN apt-get update && apt-get install -y --no-install-recommends\
+    libboost-all-dev\
+    && rm -rf /var/lib/apt/lists/*
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the source code to the container
+COPY . .
+#
+#
+#RUN ls -la /usr/local/lib/
+#RUN ls -la /usr/local/include/
+
+# Build the leader target
+RUN bash ./build.sh clean
+
+
+# Stage 2: Runtime
+FROM debian:latest
+
+RUN apt-get update && apt-get install -y --no-install-recommends\
+    libboost-all-dev\
+    libjson-c-dev \
+    libpcap-dev\
+    && rm -rf /var/lib/apt/lists/*
+
+# this line will fix a bug since our library need the json-c folder to be names json
+RUN ln -s /usr/include/json-c/ /usr/include/json
+
+# Set the LD_LIBRARY_PATH environment variable
+ENV LD_LIBRARY_PATH=/usr/local/lib:
+
+# Set environment variables
+ENV SERVER_PORT=8889
+ENV SERVER_IP=127.0.0.1
+ENV EXPERIMENT_ID=0
+ENV DB_THRESHOLD_INCREAMENT_STEP=0.003
+ENV DB_THRESHOLD_DECREAMENT_STEP=0.0003
+ENV DB_THRESHOLD_MIN=0.00001
+ENV DB_THRESHOLD_MAX=0.0009
+ENV DB_THRESHOLD_TYPE=0
+ENV DB_THRESHOLD_UPDATE_METHOD=0
+ENV DB_THRESHOLD_UPDATE_THRESHOLD=0.1
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the compiled binaries from the build stage
+#state_proc Shared_library
+COPY --from=build /shared_lib/libsdmbn.so /usr/local/lib/libsdmbn.so
+COPY --from=build /shared_lib/SDMBN.h /usr/local/include/SDMBN.h
+COPY --from=build /shared_lib/sdmbn.conf /usr/local/etc/sdmbn.conf
+
+COPY --from=build /app/leader /app/leader
+COPY --from=build /app/leader_entrypoint.sh /app/entrypoint.sh
+
+RUN chmod +x /app/entrypoint.sh
+ENTRYPOINT ["/app/entrypoint.sh"]
+
+## Set the entry point for the container
+#CMD ["sh", "-c", "/app/leader $SERVER_PORT $SERVER_IP $EXPERIMENT_ID"]
+# Set the entry point for the container
+#CMD ["/app/leader", "$SERVER_PORT", "$SERVER_IP", "$EXPERIMENT_ID"]

@@ -1,0 +1,30 @@
+floodlight.modules = net.floodlightcontroller.storage.memory.MemoryStorageSource,\
+net.floodlightcontroller.core.FloodlightProvider,\
+net.floodlightcontroller.threadpool.ThreadPool,\
+net.floodlightcontroller.staticflowentry.StaticFlowEntryPusher,\
+edu.wisc.cs.wisdom.sdmbn.core.SdmbnManager,\
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback,\
+net.floodlightcontroller.counter.CounterStore,\
+net.floodlightcontroller.perfmon.PktInProcessingTime
+net.floodlightcontroller.restserver.RestApiServer.port = 8080
+net.floodlightcontroller.core.FloodlightProvider.openflowport = 6633
+net.floodlightcontroller.forwarding.Forwarding.idletimeout = 0
+net.floodlightcontroller.forwarding.Forwarding.hardtimeout = 0
+edu.wisc.cs.wisdom.sdmbn.core.SdmbnManager.stateport = 7790
+edu.wisc.cs.wisdom.sdmbn.core.SdmbnManager.eventport = 7791
+edu.wisc.cs.wisdom.sdmbn.core.SdmbnManager.proccommandport = 7796
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.TestedInstances = 2
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.TraceReplaySwitchPort = 1
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.TraceReplayHost = 10.11.0.1
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.TraceReplayFile = 73
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.TraceReplayRate = 2500
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.TraceReplayNumPkts = -1
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.OperationDelay = 40
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.StopDelay = 50
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.Scope = PERFLOW
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.Guarantee = NO_GUARANTEE
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.Optimization = NO_OPTIMIZATION
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.Scenario = MULTI_MIG
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.ConsecMig = 2
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.ExperimentID = 73
+edu.wisc.cs.wisdom.sdmbn.apps.testing.TestRoboticsStateFeedback.DB_threshold = 0.005

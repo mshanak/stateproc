@@ -1,0 +1,81 @@
+# Stage 1: Build
+FROM stateproc/base:latest AS build
+
+# Install necessary runtime libraries
+RUN apt-get update && apt-get install -y --no-install-recommends\
+    cmake \
+    libuv1-dev\
+    nlohmann-json3-dev\
+    && rm -rf /var/lib/apt/lists/*
+
+# Set the LD_LIBRARY_PATH environment variable
+ENV LD_LIBRARY_PATH=/usr/local/lib:
+# Set the working directory
+WORKDIR /app
+
+# Copy the source code to the container
+COPY ./controlling-app ./controlling-app
+
+#build the controlling app
+WORKDIR /app/controlling-app
+
+#build the websocket library
+WORKDIR /app/controlling-app/uWebSockets
+#git checkout e94b6e1
+RUN rm -rf build
+RUN mkdir build
+WORKDIR /app/controlling-app/uWebSockets/build
+RUN cmake ..
+RUN make
+RUN make install
+RUN ln -s /usr/lib64/libuWS.so /usr/lib/libuWS.so
+
+WORKDIR /app/controlling-app
+RUN rm -rf build
+RUN mkdir build
+RUN cd build
+WORKDIR /app/controlling-app/build
+RUN cmake .. && make
+
+# Stage 2: Runtime
+FROM debian:latest
+RUN apt-get update && apt-get install -y --no-install-recommends\
+    libjson-c-dev \
+    libpcap-dev\
+    && rm -rf /var/lib/apt/lists/*
+RUN
+
+# Set the LD_LIBRARY_PATH environment variable
+ENV LD_LIBRARY_PATH=/usr/local/lib:
+
+# Set environment variables
+ENV SERVER_PORT=8889
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the compiled binaries from the build stage
+#state_proc Shared_library
+COPY --from=build /shared_lib/libsdmbn.so /usr/local/lib/libsdmbn.so
+COPY --from=build /shared_lib/SDMBN.h /usr/local/include/SDMBN.h
+COPY --from=build /shared_lib/sdmbn.conf /usr/local/etc/sdmbn.conf
+
+COPY --from=build /app/controlling-app/build/path_planning /app/path_planning
+COPY --from=build /app/controlling-app/server_entrypoint.sh /app/entrypoint.sh
+COPY --from=build /app/controlling-app/data/ /data/
+
+
+ENV SERVER_IP=0.0.0.0
+ENV SERVER_PORT=8889
+ENV EXPERIMENT_ID=1
+ENV EXPERIMENT_DURATION=40
+ENV FILTERING_CARS_FILTER_TYPE=0
+ENV FILTERING_CARS_FILTER_THRESHOLD=1000
+ENV PROC_ENABLE_STATE_COMPRESSION=0
+
+EXPOSE 8889
+# # Set the entry point for the container
+# # ENTRYPOINT [ "bin/bash" ]
+# CMD ["sh", "-c", "/app/path_planning $SERVER_PORT $EXPERIMENT_ID"]
+RUN chmod +x /app/entrypoint.sh
+ENTRYPOINT ["/app/entrypoint.sh"]
