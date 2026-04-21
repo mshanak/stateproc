@@ -20,16 +20,17 @@ java -jar ./apps/SDMBNapps.jar -cf   ./apps/controller_configs/5.prop
 
 
 #### Client (Shared lib)
-gcc-9 is needed ( newer versoin will give error in prads), you can check how to use gcc-9 as default compiler here: https://linuxconfig.org/how-to-switch-between-multiple-gcc-and-g-compiler-versions-on-ubuntu-22-04-lts-jammy-jellyfish
+gcc latest version (currently 15.2) is needed 
 
+```shell
 sudo apt-get install libpcap-dev
 
-```
 sudo apt-get install libjsoncpp-dev
 ```
 We need to re-name the json-c library to json:
 ```cd /usr/include```
-```
+
+```shell
 sudo mv json-c/ json
 ```
 

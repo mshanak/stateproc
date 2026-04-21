@@ -85,7 +85,7 @@ extern SDMBNStatistics sdmbn_stats;
 #endif
 
 ///// FUNCTION PROTOTYPES ////////////////////////////////////////////////////
-int local_get_perflow(PerflowKey *key, int id, int raiseEvents);
+int local_get_perflow(PerflowKey *key, int id, int raiseEvents, SDMBNExt *ext);
 int local_put_perflow(int hashkey, PerflowKey *key, char *state);
 int local_get_shared(int id);
 int local_put_shared(int hashkey, char *state);
@@ -96,4 +96,5 @@ int local_del_perflow(PerflowKey *key, int id);
 int local_get_perflow_keys_info(int id,int limit);
 int local_prepare_flows_for_transfer(PerflowKey *key, int id, int items_count);
 int local_send_prepared_states(int id);
+int local_track_prepared_states(uint32_t hash);
 #endif

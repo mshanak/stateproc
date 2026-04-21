@@ -9,7 +9,7 @@ INCLUDEDIR=${PREFIX}/include
 CONFDIR=${PREFIX}/etc
 
 CFLAGS += -Wall -g -DCONFIG_DIR='"${CONFDIR}/"'
-LDFLAGS += -ljson-c -lpthread -lpcap -Wl,--no-undefined
+LDFLAGS += -ljson-c -lpthread -lpcap -lm -Wl,--no-undefined
 
 build: libsdmbn.so
 
@@ -28,4 +28,4 @@ install: build
 	if [ ! -f ${CONFDIR}/sdmbn.conf ]; then install sdmbn.conf ${CONFDIR}/sdmbn.conf; fi
 	@echo "If you just update sdmbn.conf, try to remove it in the above dir first. Otherwise, it will not work."
 clean:
-	rm *.o *.so
+	rm -f *.o *.so

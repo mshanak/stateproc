@@ -307,8 +307,9 @@ void events_remove_first_filter( int disable_only)
 
         // Free filter
         pthread_mutex_destroy(&(filter->bufferLock));
+        void *buffer_head = filter->bufferHead;
         free(filter);
-        printf("\n finish removing filter (head=%p)", filter->bufferHead);
+        printf("\n finish removing filter (head=%p)", buffer_head);
 
         //        pthread_mutex_unlock(&lock_processing_pkt);
     }
@@ -530,11 +531,9 @@ void sdmbn_preprocess_packet(const struct pcap_pkthdr *hdr,
             filter = matches_filter(hdr, pkt);
         }
         gettimeofday(&end_get, NULL);
-        long sec = end_get.tv_sec - start_get.tv_sec;
-        long usec = end_get.tv_usec - start_get.tv_usec;
-        long total = (sec * 1000 * 1000) + usec;
-
-        // DEBUG_PRINT("\n--PROC: buffer creating and finding duration=%ldus", total)
+        // DEBUG_PRINT("\n--PROC: buffer creating and finding duration=%ldus",
+        //         (end_get.tv_sec - start_get.tv_sec) * 1000 * 1000
+        //         + (end_get.tv_usec - start_get.tv_usec))
 
         if (NULL == filter)
         {
@@ -622,7 +621,7 @@ void sdmbn_preprocess_packet(const struct pcap_pkthdr *hdr,
             //2. check if the bucket_dry[hash] is not null
             if (sdmbn_locals->track_prepared_states != NULL)
                 {
-                    int result = sdmbn_locals->track_prepared_states(hash);
+                    sdmbn_locals->track_prepared_states(hash);
                 }
 
 
@@ -833,10 +832,10 @@ static void *events_handler(void *arg)
         // Attempt to parse the JSON string
         struct json_object *msg;
         msg = json_tokener_parse(buffer);
-        free(buffer);
         if (NULL == msg)
         {
             ERROR_PRINT("Failed to parse JSON from controller: %s", buffer);
+            free(buffer);
             continue;
         }
         // DEBUG_PRINT("Parsed msg");
@@ -848,6 +847,7 @@ static void *events_handler(void *arg)
             ERROR_PRINT("JSON from controller has no id: %s", buffer);
             send_error(-1, -1, ERROR_MALFORMED);
             // Free JSON object
+            free(buffer);
             json_object_put(msg);
             continue;
         }
@@ -860,9 +860,11 @@ static void *events_handler(void *arg)
             ERROR_PRINT("JSON from controller has no type: %s", buffer);
             send_error(id, -1, ERROR_MALFORMED);
             // Free JSON object
+            free(buffer);
             json_object_put(msg);
             continue;
         }
+        free(buffer);
         char *type = (char *)json_object_get_string(type_field);
         // DEBUG_PRINT("Message: id=%d, type=%s", id, type);
 

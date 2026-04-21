@@ -15,12 +15,13 @@
 #include <ifaddrs.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include <math.h>
 #include<sys/stat.h>    //for struct stat, stat()
 #define DEST_SRV_IP "192.168.0.2" // shouldnt this be fixed. FAST must tell who is the destination and port
 #define DEST_SRV_PORT (7792)      // ditto
 #define max_hosts 10
 #define STATEPORT (7792)
-#include "proc_command.h";
+#include "proc_command.h"
 // Thread for handling state messages
 static pthread_t state_thread_1;
 static pthread_t state_thread_2;
@@ -171,6 +172,7 @@ static int get_destination_info(json_object *msg, int id)
     strcpy(destHostList[hostCount].hostIP, stateIp);
     destHostList[hostCount].hostPort = statePort;
     hostCount++;
+    return 0;
 }
 
 static int handle_get_perflow(json_object *msg, int id)
@@ -320,9 +322,6 @@ int sdmbn_send_perflow_batch( char *state_batch )
     // printf("\nAttempt to send state batch to destination, connection id: %d \n", sdmbn_conn_listen_state);
     // printf("\n FAST: How state looks like %s\n", state);
 
-    // Free JSON object
-    json_object_put(state_batch);
-
     return result;
 }
 
@@ -445,7 +444,6 @@ static int handle_put_perflow_batch(json_object *batch)
     int n = json_object_array_length(batch);
     // printf("\n ------ number of elements = %d\n",n);
     int result=0;
-    const char *str;
     int id, hashkey;
 //    struct timeval t0,t5,t6;
     batches_recived_count++;
@@ -465,10 +463,8 @@ static int handle_put_perflow_batch(json_object *batch)
                     json_object *id_field = json_object_object_get(msg, FIELD_ID);
                     if (NULL == id_field)
                     {
-                        printf("JSON from controller has no id: %s", msg);
+                        printf("JSON from controller has no id\n");
                         send_error(-1, -1, ERROR_MALFORMED);
-                        // Free JSON object
-                        json_object_put(msg);
                         continue;
                     }
                      id = json_object_get_int(id_field);
@@ -634,7 +630,7 @@ static int handle_put_perflow_ack(json_object *msg, int id)
 
         // write_results_csv(&timestamps_recieve_put_perflow_ack,"src_ack_timestamps");
     }
-
+    return 0;
 }
 
 //PROC: this function will store the current time stamp to a file
@@ -656,8 +652,9 @@ void add_result_csv(){
     total=round(total/1000); //milisecond
     long timestamp=(current_time.tv_sec * 1000 * 1000) + current_time.tv_usec;
         // Convert timestamp to string
-    char current_time_str[20]; // Assuming 20 characters are enough to hold the timestamp
-    sprintf(current_time_str, "%ld,%ld\n",(long)timestamp, (long)total);
+    char current_time_str[64];
+    snprintf(current_time_str, sizeof(current_time_str), "%ld,%ld\n",
+             (long)timestamp, (long)total);
 
         // Concatenate the timestamp to the timestamps variable
     strcat(timestamps, current_time_str);
@@ -670,8 +667,9 @@ void add_timestamp_to_csv_content(char *content){
     struct timeval  current_time;
     gettimeofday(&current_time, NULL);
     long timestamp=(current_time.tv_sec * 1000 * 1000) + current_time.tv_usec;
-    char current_time_str[20]; // Assuming 20 characters are enough to hold the timestamp
-    sprintf(current_time_str, "%ld\n", (long)timestamp);
+    char current_time_str[32];
+    snprintf(current_time_str, sizeof(current_time_str), "%ld\n",
+             (long)timestamp);
     strcat(content, current_time_str);
 }
 void write_results_csv(char *content,char *file_prefix){
@@ -679,13 +677,15 @@ void write_results_csv(char *content,char *file_prefix){
     char* experiance_id = getenv("PROC_EXP_ID");
     int current_time = (int)time(NULL);
     struct stat st;
-    char folderename[100];
-    sprintf(folderename, "%s/exp_%s_%s", output_folder,experiance_id,file_prefix);
+    char folderename[256];
+    snprintf(folderename, sizeof(folderename), "%s/exp_%s_%s",
+             output_folder, experiance_id, file_prefix);
     if (stat(folderename, &st) == -1) {
         mkdir(folderename, 0777);
     }
-    char filename[100];
-    sprintf(filename, "%s/res_%d.csv", folderename,current_time);
+    char filename[320];
+    snprintf(filename, sizeof(filename), "%s/res_%d.csv",
+             folderename, current_time);
     FILE *csv_file = fopen(filename, "w");
     if (csv_file == NULL) {
         DEBUG_PRINT("Error opening file");
@@ -1182,39 +1182,21 @@ static void *p2p_state_handler(void *arg)
         // Attempt to parse the JSON string
         struct json_object *msg;
         msg = json_tokener_parse(buffer);
-        free(buffer);
         if (NULL == msg)
         {
             ERROR_PRINT("Failed to parse JSON from controller: %s", buffer);
+            free(buffer);
             continue;
         }
+        free(buffer);
         // DEBUG_PRINT("Parsed msg");
 
 
     // printf("\n ------ p2p_state_handler handle_put_perflow batch ----------\n");
-    int n = json_object_array_length(msg);
-    // printf("\n ------ p2p_state_handler number of elements = %d\n",n);
-
-    const char *str;
-   for (int i=0;i<n; i++)
-   {
-      str= json_object_get_string(json_object_array_get_idx(msg, i));
-    //   printf("\n\nThe value at %i position is: %s\n", i, str);
-   }
-
-
-
-
-
-    struct timeval t0,t5;
-
-        gettimeofday(&t0, NULL);
-        long t0_us=   (t0.tv_sec * 1000 * 1000) + t0.tv_usec;
+    // printf("\n ------ p2p_state_handler number of elements = %d\n",
+    //        json_object_array_length(msg));
 
         handle_put_perflow_batch(msg);
-
-        gettimeofday(&t5, NULL);
-        long t5_us=   (t5.tv_sec * 1000 * 1000) + t5.tv_usec;
 
 //        printf("\n STATE BATCH: states count: %d PUT start: %ld , end: %ld , duration=%ld \n",total_state_put,t0_us,t5_us,t5_us-t0_us);
 
@@ -1371,10 +1353,10 @@ static void *p2p_srcNF_state_channel_handler(void *arg)
         // Attempt to parse the JSON string
         struct json_object *msg;
         msg = json_tokener_parse(buffer);
-        free(buffer);
         if (NULL == msg)
         {
             ERROR_PRINT("Failed to parse JSON from controller: %s", buffer);
+            free(buffer);
             continue;
         }
         // DEBUG_PRINT("Parsed msg");
@@ -1386,6 +1368,7 @@ static void *p2p_srcNF_state_channel_handler(void *arg)
             ERROR_PRINT("JSON from controller has no id: %s", buffer);
             send_error(-1, -1, ERROR_MALFORMED);
             // Free JSON object
+            free(buffer);
             json_object_put(msg);
             continue;
         }
@@ -1398,9 +1381,11 @@ static void *p2p_srcNF_state_channel_handler(void *arg)
             ERROR_PRINT("JSON from controller has no type: %s", buffer);
             send_error(id, -1, ERROR_MALFORMED);
             // Free JSON object
+            free(buffer);
             json_object_put(msg);
             continue;
         }
+        free(buffer);
         char *type = (char *)json_object_get_string(type_field);
 
         if (0 == strcmp(type, RESPONSE_PUT_PERFLOW_ACK))
@@ -1493,10 +1478,10 @@ static void *central_state_handler(void *arg)
         // Attempt to parse the JSON string
         struct json_object *msg;
         msg = json_tokener_parse(buffer);
-        free(buffer);
         if (NULL == msg)
         {
             ERROR_PRINT("Failed to parse JSON from controller: %s", buffer);
+            free(buffer);
             continue;
         }
         DEBUG_PRINT("Parsed msg");
@@ -1508,6 +1493,7 @@ static void *central_state_handler(void *arg)
             ERROR_PRINT("JSON from controller has no id: %s", buffer);
             send_error(-1, -1, ERROR_MALFORMED);
             // Free JSON object
+            free(buffer);
             json_object_put(msg);
             continue;
         }
@@ -1520,9 +1506,11 @@ static void *central_state_handler(void *arg)
             ERROR_PRINT("JSON from controller has no type: %s", buffer);
             send_error(id, -1, ERROR_MALFORMED);
             // Free JSON object
+            free(buffer);
             json_object_put(msg);
             continue;
         }
+        free(buffer);
         char *type = (char *)json_object_get_string(type_field);
 
         // printf("\nMessage: id=%d, type=%s\n", id, type);

@@ -1,7 +1,7 @@
 #Makefile
 #CC=gcc
 UNAME := $(shell uname -s)
-CFLAGS+=-O3
+CFLAGS+=-O3 -fcommon
 
 #STATIC=y
 ifeq (${STATIC},)

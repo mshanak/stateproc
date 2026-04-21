@@ -331,7 +331,9 @@ int load_mac(const char *file, mac_entry **sigp[], int hashsize)
 }
 
 /* eats an ARP packet and adds/enters the asset */
-void arp_check(eth_hdr, tstamp)
+void arp_check(char *eth_hdr, time_t tstamp)
 {
+    (void)eth_hdr;
+    (void)tstamp;
     return;
 }

@@ -19,16 +19,16 @@ extern char *buffer_enabled_for_new_flows_action;
 extern int is_state_transfer_started;
 extern int state_sent_total;
 
-int PROC_enabled_deadbands;
-double PROC_DB_threshold;
-int PROC_send_feedback;
+extern int PROC_enabled_deadbands;
+extern double PROC_DB_threshold;
+extern int PROC_send_feedback;
 //This variable enable and set when to send the prediction feedback from the Follower to the Leader
-int PROC_linear_prediction_feedback_ratio;
+extern int PROC_linear_prediction_feedback_ratio;
 
-int PROC_enabled_linear_prediction;
-int PROC_IS_DB_adaptive;
-int PROC_enable_state_compression;
-int PROC_enabled_sparse_representation;
+extern int PROC_enabled_linear_prediction;
+extern int PROC_IS_DB_adaptive;
+extern int PROC_enable_state_compression;
+extern int PROC_enabled_sparse_representation;
 
 
 ///// DEFINES ////////////////////////////////////////////////////////////////

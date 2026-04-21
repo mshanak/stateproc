@@ -1,5 +1,5 @@
 # Stage 1: Build
-FROM gcc:9.5.0 
+FROM gcc:15.2.0 
 
 # Install necessary runtime libraries
 RUN apt-get update && apt-get install -y \

@@ -1,5 +1,5 @@
 #ifndef SERVICEFP_H
-#define SERVIDEFP_H
+#define SERVICEFP_H
 
 void arp_check(char *eth_hdr, time_t tstamp);
 int load_servicefp_file(char *sigfile, signature **db, int);
@@ -24,4 +24,4 @@ void dump_sig_service(signature *sig, int len);
 enum {SRV_NONE, SRV_TCP_SERVER=1, SRV_UDP_SERVER, SRV_TCP_CLIENT, SRV_UDP_CLIENT };
 
 #define PAYLOAD_MIN 10
-#endif// SERVICEFP_H
+#endif /* SERVICEFP_H */

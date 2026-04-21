@@ -62,6 +62,9 @@ extern int optind, opterr, optopt; // getopt()
 
 time_t tstamp;
 servicelist *services[MAX_PORTS];
+pthread_mutex_t ConnEntryLock;
+pthread_mutex_t AssetEntryLock;
+ser_tra_t *tra0, *head_tra;
 int inpacket, gameover, intr_flag;
 int nets = 1;
 
@@ -74,6 +77,9 @@ bstring UNKNOWN = & tUNKNOWN;
 
 /*  I N T E R N A L   P R O T O T Y P E S  ***********************************/
 static void usage();
+static void write_results_csv(const char *content, const char *basename);
+int local_get_allflows(int id);
+int local_put_allflows(int hashkey, char *state);
 void check_vlan (packetinfo *pi);
 void prepare_eth (packetinfo *pi);
 void prepare_ip4 (packetinfo *pi);
@@ -138,6 +144,22 @@ void add_result_csv2(long start,long end,long duration){
     // print(csv_line);
         // // Concatenate the timestamp to the timestamps variable
     strcat(csv_content2, csv_line); 
+}
+
+static void write_results_csv(const char *content, const char *basename)
+{
+    char filename[PATH_MAX];
+    FILE *fp;
+
+    snprintf(filename, sizeof(filename), "%s.csv", basename);
+    fp = fopen(filename, "w");
+    if (fp == NULL) {
+        perror("fopen");
+        return;
+    }
+
+    fputs(content, fp);
+    fclose(fp);
 }
 
 
@@ -289,9 +311,10 @@ void got_packet(u_char * useless, const struct pcap_pkthdr *pheader,
 }
 
 //// SDMBN local packet processing function //////////////////////////////////
-int local_process_packet(struct pcap_pkthdr *hdr, unsigned char *pkt)
+int local_process_packet(const struct pcap_pkthdr *hdr, const unsigned char *pkt)
 {
     got_packet(NULL, hdr, pkt);
+    return 0;
 }
 
 /* does this ip belong to our network? do we care about the packet?
@@ -1174,8 +1197,9 @@ nets_end:
     return;
 }
 
-void game_over()
+void game_over(int sig)
 {
+    (void)sig;
 
     if (inpacket == 0) {
         end_sessions(); /* Need to have correct human output when reading -r pcap */
@@ -1200,8 +1224,9 @@ void game_over()
     intr_flag = 1;
 }
 
-void reparse_conf()
+void reparse_conf(int sig)
 {
+    (void)sig;
     if(inpacket == 0) {
         olog("Reparsing config file...");
         parse_config_file(config.file);
@@ -1216,20 +1241,21 @@ void check_interrupt()
 {
 
     if (intr_flag == 1) {
-        game_over();
+        game_over(0);
     } else if (intr_flag == 2) {
         update_asset_list();
     } else if (intr_flag == 3) {
-        set_end_sessions();
+        set_end_sessions(0);
     } else if (intr_flag == 4) {
-        reparse_conf();
+        reparse_conf(0);
     } else {
         intr_flag = 0;
     }
 }
 
-void set_end_sessions()
+void set_end_sessions(int sig)
 {
+    (void)sig;
     intr_flag = 3;
 
     if (inpacket == 0) {
@@ -1463,7 +1489,7 @@ int prads_initialize(globalconfig *conf)
         }
         if (conf->daemon_flag) {
             olog("[*] Daemonizing...\n");
-            daemonize(NULL);
+            daemonize();
         }
         if (conf->pidfile) {
            int rc;
@@ -1618,10 +1644,13 @@ int main(int argc, char *argv[])
     // Initialize SDMBN
     SDMBNLocals locals;
     bzero(&locals, sizeof(locals));
+    locals.get_allflows = &local_get_allflows;
+    locals.put_allflows = &local_put_allflows;
     locals.get_perflow = &local_get_perflow;
     locals.put_perflow = &local_put_perflow;
     locals.get_multiflow = &local_get_multiflow;
     locals.put_multiflow = &local_put_multiflow;
+    locals.delete_select_flow = &local_del_perflow;
     locals.delete_all_flows = &local_del_multiflow;
     locals.delete_multiflow = &local_del_multiflow;
     locals.delete_perflow = &local_del_perflow;
@@ -1657,7 +1686,7 @@ int main(int argc, char *argv[])
     // Clean-up SDMBN
     sdmbn_cleanup();
 
-    game_over();
+    game_over(0);
     return (0);
 }
 
@@ -1682,7 +1711,7 @@ int local_get_allflows(int id)
     // Clean-up
     free(state);
 
-    return 1;
+    return result;
 }
 
 int local_put_allflows(int hashkey, char *state)
@@ -1797,4 +1826,5 @@ ser_tra_t* setup_serialize_translators()
     // #ifdef SER_DEBUG
     //   ser_tra_list(tra0); 
     //#endif
+    return head_tra;
 }

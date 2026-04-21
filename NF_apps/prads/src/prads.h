@@ -183,8 +183,8 @@
 
 #define TRANSFER_MULTI_FLOW            1 // transfer multi flow in per flow state
 
-pthread_mutex_t ConnEntryLock;
-pthread_mutex_t AssetEntryLock;
+extern pthread_mutex_t ConnEntryLock;
+extern pthread_mutex_t AssetEntryLock;
 /*  D A T A  S T R U C T U R E S  *********************************************/
 
 /*
@@ -815,7 +815,7 @@ typedef struct _tagstr {
         unsigned char * data;
 }tagstr;
 
-ser_tra_t *tra0,*head_tra; 
+extern ser_tra_t *tra0, *head_tra;
 
 #ifdef NO_VECTOR_TYPES
 typedef struct _fmask {

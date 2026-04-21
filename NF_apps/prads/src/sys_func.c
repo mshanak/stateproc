@@ -292,7 +292,7 @@ int create_pid_file(const char *path)
     return SUCCESS;
 }
 
-int daemonize()
+int daemonize(void)
 {
     pid_t pid;
     int fd;
@@ -338,5 +338,4 @@ char *hex2mac(const uint8_t *mac)
 
     return buf;
 }
-
 

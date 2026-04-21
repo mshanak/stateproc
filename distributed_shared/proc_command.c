@@ -33,6 +33,30 @@ int state_sent_total = 0;
 int enabled_linear_prediction = 0;
 int enabled_deadbands=0;
 int PROC_enabled_response_caching = 0;
+int PROC_enabled_deadbands = 0;
+double PROC_DB_threshold = 0;
+int PROC_send_feedback = 0;
+int PROC_linear_prediction_feedback_ratio = 0;
+int PROC_enabled_linear_prediction = 0;
+int PROC_IS_DB_adaptive = 0;
+int PROC_enable_state_compression = 0;
+int PROC_enabled_sparse_representation = 0;
+
+int handle_COMMAND_ENABLE_NEW_FLOWS_BUFFER(json_object *msg, int id);
+void send_COMMAND_ENABLE_NEW_FLOWS_BUFFER_ack(int id);
+int handle_COMMAND_START_BUFFER_PROCESSING(json_object *msg, int id);
+void send_COMMAND_START_BUFFER_PROCESSING_ack(int id);
+int handle_COMMAND_DISABLE_NEW_FLOWS_BUFFER(json_object *msg, int id);
+void send_COMMAND_DISABLE_NEW_FLOWS_BUFFER_ack(int id);
+int handle_COMMAND_DROP_IN_PKTS(json_object *msg, int id);
+int handle_COMMAND_GET_FLOWS_INFO(json_object *msg, int id);
+int handle_COMMAND_PREPARE_FLOWS_FOR_TRANSFER(json_object *msg, int id);
+int handle_COMMAND_PREPARE_AND_TRANSFER_FLOWS(json_object *msg, int id);
+int handle_COMMAND_TRANSFER_PREPARED_FLOWS(json_object *msg, int id);
+int handle_COMMAND_ENABLE_DEADBANDS(json_object *msg, int id);
+int handle_COMMAND_ENABLE_LINEAR_PREDICTION(json_object *msg, int id);
+int handle_COMMAND_ENABLE_RESPONSE_CACHING(json_object *msg, int id);
+int handle_COMMAND_ENABLE_STATE_COMPRESSION(json_object *msg, int id);
 
 //// extern void events_remove_filter(PerflowKey *key);
 ////
@@ -67,10 +91,10 @@ static void *proc_commands_handler(void *arg)
         // Attempt to parse the JSON string
         struct json_object *msg;
         msg = json_tokener_parse(buffer);
-        free(buffer);
         if (NULL == msg)
         {
             ERROR_PRINT("Failed to parse JSON from controller: %s", buffer);
+            free(buffer);
             continue;
         }
 
@@ -81,6 +105,7 @@ static void *proc_commands_handler(void *arg)
             ERROR_PRINT("JSON from controller has no id: %s", buffer);
             send_error(-1, -1, ERROR_MALFORMED);
             // Free JSON object
+            free(buffer);
             json_object_put(msg);
             continue;
         }
@@ -92,9 +117,11 @@ static void *proc_commands_handler(void *arg)
         {
             ERROR_PRINT("JSON from controller has no type: %s", buffer);
             send_error(id, -1, ERROR_MALFORMED);
+            free(buffer);
             json_object_put(msg);
             continue;
         }
+        free(buffer);
         char *type = (char *)json_object_get_string(type_field);
         DEBUG_PRINT("Message: id=%d, type=%s", id, type);
 
@@ -178,7 +205,7 @@ int handle_COMMAND_ENABLE_NEW_FLOWS_BUFFER(json_object *msg, int id)
     }
     char *action = (char *)json_object_get_string(action_field);
 
-    printf("\n \n*-*-*-* PROC: handle_COMMAND_ENABLE_NEW_FLOWS_BUFFER, msg ID=%d action_field=%s action= %s", id, action_field, action);
+    printf("\n \n*-*-*-* PROC: handle_COMMAND_ENABLE_NEW_FLOWS_BUFFER, msg ID=%d action=%s", id, action);
     buffer_enabled_for_new_flows = id;
     buffer_enabled_for_new_flows_action = action;
 
@@ -348,10 +375,6 @@ int handle_COMMAND_PREPARE_FLOWS_FOR_TRANSFER(json_object *msg, int id)
 {
     printf("\n \n*-*-*-* PROC: handle_COMMAND_PREPARE_FLOWS_FOR_TRANSFER, msg ID=%d ", id);
 
-    struct timeval t_start,t_end;
-    gettimeofday(&t_start, NULL);
-    long t_start_us=   (t_start.tv_sec * 1000 * 1000) + t_start.tv_usec;
-
     // Parse key
     json_object *key_field = json_object_object_get(msg, FIELD_KEY);
     if (NULL == key_field)
@@ -404,11 +427,6 @@ int handle_COMMAND_PREPARE_FLOWS_FOR_TRANSFER(json_object *msg, int id)
 
     // // Release get lock
     // pthread_mutex_unlock(&sdmbn_lock_get);
-
-
-    gettimeofday(&t_end, NULL);
-    long t_end_us=   (t_end.tv_sec * 1000 * 1000) + t_end.tv_usec;
-    // printf("\nSTATE_PREPARE Times: start: %ld , End: %ld , duration= %d, states count=%d\n",t_start_us,t_end_us,(t_end_us-t_start_us)/1000,count);
     return 1;
 
 }

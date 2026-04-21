@@ -592,8 +592,9 @@ static void local_raise_reprocess(connection *cxt, packetinfo *pi)
 
 
 ///// SDMBN Local Perflow State Handlers /////////////////////////////////////
-int local_get_perflow(PerflowKey *key, int id, int raiseEvents)
+int local_get_perflow(PerflowKey *key, int id, int raiseEvents, SDMBNExt *ext)
 {
+    (void)ext;
         // MAHDI test
     INFO_PRINT("MAHDI: local_get_perflow");
     // test_serializing();
@@ -1390,7 +1391,7 @@ int local_get_perflow_keys_info(int id,int items_count)
     if(items_count==0){
         items_count=count;
     }
-    int result = send_COMMAND_GET_FLOWS_INFO_ack(id,  &selected_keys,items_count);
+    send_COMMAND_GET_FLOWS_INFO_ack(id, selected_keys, items_count);
 
     return count;
 }
@@ -1511,7 +1512,11 @@ int local_get_perflow_keys_info(int id,int items_count)
 //     return count;
 // }
 char* joinString(char* s1, char* s2) {
- char s[sizeof(s1) + sizeof(s2) + 1];
+ size_t len = strlen(s1) + strlen(s2) + 1;
+ char *s = calloc(len, sizeof(char));
+ if (s == NULL) {
+     return NULL;
+ }
  strcat(s, s1);
  strcat(s, s2);
  return s;
@@ -1737,7 +1742,7 @@ int local_prepare_flows_for_transfer(PerflowKey *key, int id, int items_count)
             char last_char=batches[i][str_len-1];
             // printf("\n\nLAST CHAR: %c",last_char);
 
-            if(last_char!="]"){
+            if(last_char != ']'){
                  strcat(batches[i], "]") ;  
             }
            
@@ -1903,7 +1908,7 @@ int local_prepare_modified_states_for_transfer( int id, int items_count)
             char last_char=batches[i][str_len-1];
             // printf("\n\nLAST CHAR: %c",last_char);
 
-            if(last_char!="]"){
+            if(last_char != ']'){
                  strcat(batches[i], "]") ;  
             }
            
@@ -2128,7 +2133,7 @@ int do_send_prepared_states(){
         gettimeofday(&finish_time, NULL); 
         long finish_time_us= (finish_time.tv_sec * 1000 * 1000) + finish_time.tv_usec;
         long duration=finish_time_us - start_time_us;
-        printf("\n PROC: finished Sending the prepared states batches, count=%d, start time=%ld , end time=%ld , duration=%d \n",count,start_time_us,finish_time_us,duration);
+        printf("\n PROC: finished Sending the prepared states batches, count=%d, start time=%ld , end time=%ld , duration=%ld \n",count,start_time_us,finish_time_us,duration);
 		
         // gettimeofday(&t5, NULL); 
         // long t5_us=   (t5.tv_sec * 1000 * 1000) + t5.tv_usec;
@@ -2205,5 +2210,6 @@ int local_track_prepared_states(uint32_t hash){
     // else{
     //     printf("\n ** state is modified, ALREADY tracked states\n");
     // }
-    
+
+    return 0;
 }
